@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Coach AI</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.11.5/assets/chessboard.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.11.5/assets/extensions/markers/markers.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.11.5/assets/extensions/arrows/arrows.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.11.5/assets/extensions/promotion-dialog/promotion-dialog.css">
+</head>
+<body>
+  <header>
+    <h1>Chess Coach <span class="accent">AI</span></h1>
+    <nav>
+      <button class="tab active" data-mode="analysis">Analysis</button>
+      <button class="tab" data-mode="coaching">Coaching</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="board-column">
+      <div id="board-container">
+        <div id="board"></div>
+      </div>
+      <div id="eval-bar-container">
+        <div id="eval-bar">
+          <div id="eval-fill"></div>
+        </div>
+        <span id="eval-text">0.0</span>
+      </div>
+      <div id="move-nav">
+        <button id="btn-move-start" class="nav-btn" title="Go to start (Home)">&laquo;</button>
+        <button id="btn-move-back" class="nav-btn" title="Previous move (&larr;)">&lsaquo;</button>
+        <button id="btn-move-forward" class="nav-btn" title="Next move (&rarr;)">&rsaquo;</button>
+        <button id="btn-move-end" class="nav-btn" title="Go to latest (End)">&raquo;</button>
+      </div>
+      <div id="move-list"></div>
+    </div>
+
+    <div class="panel-column">
+      <!-- Analysis Mode Panel -->
+      <div id="analysis-panel" class="panel">
+        <div class="panel-header">
+          <h2>Analysis</h2>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-analyze" class="btn primary">Analyze Position</button>
+          <button id="btn-best-move" class="btn">Best Move</button>
+          <button id="btn-compare" class="btn">Compare Moves</button>
+          <button id="btn-opponent" class="btn">Opponent Analysis</button>
+        </div>
+        <div class="panel-section">
+          <label>Load PGN:</label>
+          <textarea id="pgn-input" rows="3" placeholder="Paste PGN here..."></textarea>
+          <button id="btn-load-pgn" class="btn small">Load</button>
+        </div>
+        <div class="panel-section">
+          <label>Load FEN:</label>
+          <input id="fen-input" type="text" placeholder="Paste FEN here...">
+          <button id="btn-load-fen" class="btn small">Load</button>
+        </div>
+        <div id="analysis-output" class="output"></div>
+      </div>
+
+      <!-- Coaching Mode Panel -->
+      <div id="coaching-panel" class="panel hidden">
+        <div class="panel-header">
+          <h2>Coaching Mode</h2>
+        </div>
+        <div id="coaching-setup">
+          <div class="form-group">
+            <label>Play as:</label>
+            <div class="btn-group">
+              <button class="btn color-btn active" data-color="w">White</button>
+              <button class="btn color-btn" data-color="b">Black</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Bot difficulty: <span id="difficulty-label">10</span></label>
+            <input type="range" id="difficulty" min="1" max="20" value="10">
+          </div>
+          <button id="btn-start-coaching" class="btn primary">Start Game</button>
+        </div>
+        <div id="coaching-game" class="hidden">
+          <div class="panel-actions">
+            <button id="btn-hint" class="btn">Hint</button>
+            <button id="btn-explain" class="btn">Explain Position</button>
+            <button id="btn-resign" class="btn danger">New Game</button>
+          </div>
+          <div id="coaching-output" class="output"></div>
+        </div>
+      </div>
+
+      <!-- Compare Moves Modal -->
+      <div id="compare-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3>Compare moves</h3>
+          <p>Type moves in algebraic notation (e.g. Nf3, e4, O-O)</p>
+          <div class="compare-input-row">
+            <input type="text" id="compare-input" placeholder="e.g. Nf3" autocomplete="off" spellcheck="false" />
+            <button id="btn-add-compare" class="btn">Add</button>
+          </div>
+          <div id="compare-error" class="compare-error"></div>
+          <div id="compare-moves-list"></div>
+          <div class="modal-actions">
+            <button id="btn-run-compare" class="btn primary" disabled>Compare</button>
+            <button id="btn-cancel-compare" class="btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="loading-overlay" class="hidden">
+    <div class="spinner"></div>
+    <span>AI is thinking...</span>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "cm-chessboard": "https://cdn.jsdelivr.net/npm/cm-chessboard@8.11.5/src/Chessboard.js",
+      "cm-chessboard/markers": "https://cdn.jsdelivr.net/npm/cm-chessboard@8.11.5/src/extensions/markers/Markers.js",
+      "cm-chessboard/arrows": "https://cdn.jsdelivr.net/npm/cm-chessboard@8.11.5/src/extensions/arrows/Arrows.js",
+      "cm-chessboard/promotion": "https://cdn.jsdelivr.net/npm/cm-chessboard@8.11.5/src/extensions/promotion-dialog/PromotionDialog.js",
+      "chess.js": "https://cdn.jsdelivr.net/npm/chess.js@1/dist/esm/chess.js"
+    }
+  }
+  </script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
